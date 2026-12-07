@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="navy">#102A43</color>
+    <color name="blue">#2563EB</color>
+    <color name="green">#16A34A</color>
+    <color name="red">#DC2626</color>
+    <color name="background">#F3F6FB</color>
+
+    <style name="AppTheme"
+        parent="@android:style/Theme.Material.Light.NoActionBar">
+
+        <item name="android:fontFamily">sans</item>
+
+        <item name="android:colorAccent">#2563EB</item>
+
+        <item name="android:statusBarColor">#102A43</item>
+
+        <item name="android:navigationBarColor">#102A43</item>
+
+        <item name="android:windowLightStatusBar">false</item>
+
+        <item name="android:windowBackground">#F3F6FB</item>
+
+    </style>
+
+</resources>
