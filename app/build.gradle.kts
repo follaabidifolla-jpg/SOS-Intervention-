@@ -1,43 +1,21 @@
 plugins {
-    alias(libs.plugins.android.application)
+    id 'com.android.application'
 }
 
 android {
-    namespace = "com.example.sosintervention"
-    compileSdk {
-        version = release(37)
-    }
+    namespace 'com.example.sosintervention'
+
+    compileSdk 35
 
     defaultConfig {
-        applicationId = "com.example.sosintervention"
-        minSdk = 23
-        targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        applicationId 'com.example.sosintervention'
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
+        minSdk 23
 
-    buildTypes {
-        release {
-            optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
-            }
-        }
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-}
+        targetSdk 35
 
-dependencies {
-    implementation(libs.activity.ktx)
-    implementation(libs.appcompat)
-    implementation(libs.constraintlayout)
-    implementation(libs.material)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.espresso.core)
-    androidTestImplementation(libs.ext.junit)
+        versionCode 1
+
+        versionName '1.0'
+    }
 }
