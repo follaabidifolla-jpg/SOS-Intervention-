@@ -18,7 +18,7 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
 
     private Context context;
 
-    // قائمة مستقلة يحتفظ بها الـ Adapter
+    // liste wahda yhtfdh biha adapter
     private ArrayList<Expert> expertsAffiches;
 
     public ExpertAdapter(Context context, ArrayList<Expert> experts) {
@@ -30,7 +30,7 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
         this.expertsAffiches = new ArrayList<>(experts);
     }
 
-    // تحديث البيانات دون إنشاء Adapter جديد
+    // mise a jour des information
     public void updateData(ArrayList<Expert> nouvelleListe) {
 
         expertsAffiches.clear();
@@ -53,7 +53,7 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
 
         View row = convertView;
 
-        // إعادة استعمال الصفوف لتقليل استهلاك الذاكرة
+
         if (row == null) {
 
             row = LayoutInflater.from(context).inflate(
@@ -69,7 +69,7 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
             return row;
         }
 
-        // ربط عناصر XML
+        // rabtt 3anaser xml
         ImageView imgIcon =
                 row.findViewById(R.id.imgSpecialite);
 
@@ -88,7 +88,7 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
         View dot =
                 row.findViewById(R.id.viewDot);
 
-        // عرض معلومات الخبير
+        // 3ardh ma3loumet lkhabir
         imgIcon.setImageResource(expert.getIconeResId());
 
         txtNom.setText(expert.getNom());
@@ -105,7 +105,7 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
                 )
         );
 
-        // ١) حالة التوفر
+        // ١en cas de disponibilté
         if (expert.isEstDisponible()) {
 
             txtDisponibilite.setText("Disponible");
@@ -127,16 +127,16 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
             dot.setBackgroundResource(R.drawable.dot_red);
         }
 
-        // ٢) تطبيق الشرط المطلوب في نص المشروع
+
         if (!expert.isEstDisponible()
                 && expert.getTarifHoraire() > 50) {
 
-            // خلفية رمادية فاتحة
+            // arriere plan gris
             row.setBackgroundResource(
                     R.drawable.bg_expert_warning
             );
 
-            // السعر باللون الأحمر ومشطوب
+            // prix en couleur rouge
             txtTarif.setTextColor(Color.RED);
 
             txtTarif.setPaintFlags(
@@ -146,7 +146,7 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
 
         } else {
 
-            // التنسيق العادي
+            // tansi9 3adii
             row.setBackgroundResource(
                     R.drawable.bg_expert_item
             );
@@ -155,7 +155,7 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
                     Color.rgb(37, 99, 235)
             );
 
-            // إزالة الشطب عند إعادة استعمال الصف
+            // nfaskhou tachtib k nstamlou saff
             txtTarif.setPaintFlags(
                     txtTarif.getPaintFlags()
                             & (~Paint.STRIKE_THRU_TEXT_FLAG)
