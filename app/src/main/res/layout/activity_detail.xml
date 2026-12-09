@@ -12,7 +12,7 @@
         android:orientation="vertical"
         android:paddingBottom="25dp">
 
-        <!-- En-tête du profil -->
+        <!-- 1) En-tete mta3 profil -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -59,7 +59,7 @@
 
         </LinearLayout>
 
-        <!-- Rang dans la liste -->
+        <!-- 2) Naffichiw tartib l'expert fel liste -->
         <TextView
             android:id="@+id/detailRang"
             android:layout_width="wrap_content"
@@ -73,7 +73,7 @@
             android:textStyle="bold"
             android:textSize="13sp"/>
 
-        <!-- Carte des informations -->
+        <!-- 3) Carte fiha les informations mta3 l'expert -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -159,7 +159,7 @@
 
         </LinearLayout>
 
-        <!-- Actions rapides -->
+        <!-- 4) Actions sra3 bech nesta3mlouhom -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
