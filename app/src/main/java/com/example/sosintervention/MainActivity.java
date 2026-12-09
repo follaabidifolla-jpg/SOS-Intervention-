@@ -19,7 +19,7 @@ public class MainActivity extends Activity {
 
     private TextView txtCompteur;
 
-    // مفاتيح إرسال المعلومات، مسبوقة بالأحرف الأولى YBA
+    // clé d'envoyé les informations bdett b YBA
     public static final String EXTRA_NOM = "YBA_EXPERT_NOM";
     public static final String EXTRA_SPECIALITE = "YBA_EXPERT_SPECIALITE";
     public static final String EXTRA_TARIF = "YBA_EXPERT_TARIF";
@@ -45,19 +45,19 @@ public class MainActivity extends Activity {
 
         txtCompteur = findViewById(R.id.txtCompteur);
 
-        // ١) تحميل جميع الخبراء
+        // Charger tous les experts
         tousLesExperts = ExpertData.getExperts();
 
         expertsFiltres = new ArrayList<>(tousLesExperts);
 
-        // ٢) إنشاء Adapter مرة واحدة فقط
+        // nasn3ou new adapter mra wahda
         adapter = new ExpertAdapter(this, expertsFiltres);
 
         listView.setAdapter(adapter);
 
         mettreAJourCompteur();
 
-        // ٣) تفعيل الفلتر الديناميكي
+        //activation filtre dynamique
         checkDisponibles.setOnCheckedChangeListener(
                 (buttonView, isChecked) -> {
 
@@ -65,21 +65,21 @@ public class MainActivity extends Activity {
 
                     for (Expert expert : tousLesExperts) {
 
-                        // إظهار جميع الخبراء أو المتوفرين فقط
+                        // affiche toutes les expert ou les disponibles
                         if (!isChecked || expert.isEstDisponible()) {
 
                             expertsFiltres.add(expert);
                         }
                     }
 
-                    // تحديث نفس الـ Adapter دون إنشاء Adapter جديد
+                    // mise a jour adapter
                     adapter.updateData(expertsFiltres);
 
                     mettreAJourCompteur();
                 }
         );
 
-        // ٤) عند الضغط على خبير نفتح صفحة التفاصيل
+        // k nnzlou ala l'expert ndkhlou l page dtaille
         listView.setOnItemClickListener(
                 (parent, view, position, id) -> {
 
@@ -90,7 +90,7 @@ public class MainActivity extends Activity {
                             DetailActivity.class
                     );
 
-                    // إرسال معلومات الخبير
+                    // nba3thou ma3loumet l'expert
                     intent.putExtra(EXTRA_NOM, expert.getNom());
 
                     intent.putExtra(
@@ -130,7 +130,7 @@ public class MainActivity extends Activity {
                             expert.getIconeResId()
                     );
 
-                    // ٥) إرسال ترتيب الخبير والقائمة المعروضة
+                    // nbba3thou tartib l"expert wl 9ayma lma3roudha
                     intent.putExtra(EXTRA_POSITION, position + 1);
 
                     intent.putExtra(
@@ -143,7 +143,7 @@ public class MainActivity extends Activity {
         );
     }
 
-    // تحديث عدد الخبراء الظاهرين
+    // mise a jour 3dad les experts
     private void mettreAJourCompteur() {
 
         txtCompteur.setText(
