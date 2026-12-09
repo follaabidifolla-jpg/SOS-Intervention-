@@ -28,7 +28,7 @@ public class DetailActivity extends Activity {
 
         setContentView(R.layout.activity_detail);
 
-        // ١) استقبال البيانات القادمة من MainActivity
+        // 1) Nakhthou les donnees jeyin mel MainActivity
         Intent source = getIntent();
 
         nom = source.getStringExtra(MainActivity.EXTRA_NOM);
@@ -74,7 +74,7 @@ public class DetailActivity extends Activity {
                 MainActivity.EXTRA_TOTAL, 1
         );
 
-        // ٢) ربط عناصر الواجهة
+        // 2) Nربطou les elements mta3 l'interface
         ImageView img = findViewById(R.id.detailIcon);
 
         TextView txtNom = findViewById(R.id.detailNom);
@@ -96,7 +96,7 @@ public class DetailActivity extends Activity {
 
         TextView txtRang = findViewById(R.id.detailRang);
 
-        // ٣) عرض معلومات الخبير
+        // 3) Naffichiw les informations mta3 l'expert
         img.setImageResource(icone);
 
         txtNom.setText(nom);
@@ -117,12 +117,12 @@ public class DetailActivity extends Activity {
 
         txtGps.setText(latitude + ", " + longitude);
 
-        // عرض ترتيب الخبير داخل القائمة المعروضة
+        // Naffichiw tartib l'expert fel liste
         txtRang.setText(
                 "Intervenant n°" + position + " sur " + total
         );
 
-        // عرض حالة التوفر
+        // Naffichiw ken l'expert disponible wala le
         if (disponible) {
 
             txtDisponibilite.setText("● Disponible");
@@ -140,7 +140,7 @@ public class DetailActivity extends Activity {
             );
         }
 
-        // ٤) ربط الأزرار
+        // 4) Nربطou les boutons bel fonctions mte3hom
         Button btnAppeler = findViewById(R.id.btnAppeler);
 
         Button btnLocaliser = findViewById(R.id.btnLocaliser);
@@ -154,7 +154,7 @@ public class DetailActivity extends Activity {
         btnDevis.setOnClickListener(v -> demanderDevis());
     }
 
-    // ٥) فتح تطبيق الهاتف مع الرقم جاهزا
+    // 5) N7ellou application telephone w n7ottou fiha numero
     private void appeler() {
 
         Intent intent = new Intent(
@@ -168,7 +168,7 @@ public class DetailActivity extends Activity {
         );
     }
 
-    // ٦) فتح تطبيق الخرائط لتحديد موقع الخبير
+    // 6) N7ellou application cartes bech nwarriw blaset l'expert
     private void localiser() {
 
         Uri geoUri = Uri.parse(
@@ -188,7 +188,7 @@ public class DetailActivity extends Activity {
         );
     }
 
-    // ٧) إرسال طلب عرض سعر عن طريق البريد الإلكتروني
+    // 7) Nab3thou demande de devis bel email
     private void demanderDevis() {
 
         String sujet = "Demande de devis - SOS Intervention";
@@ -219,7 +219,7 @@ public class DetailActivity extends Activity {
         );
     }
 
-    // ٨) التثبت من وجود تطبيق مناسب قبل تشغيل Intent
+    // 8) Nethabtou ken fama application tnajem ta3mel l'action 9bal ma n7ellouha
     private void executerIntent(
             Intent intent,
             String messageErreur
